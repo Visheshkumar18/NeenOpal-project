@@ -22,7 +22,6 @@ const App = () => {
   
   return (
     <div className="app-container">
-      <h1>User Directory</h1>
       <div className="user-grid">
         {users.map((user) => (
           console.log(user),
