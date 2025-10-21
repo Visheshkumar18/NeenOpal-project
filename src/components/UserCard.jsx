@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import EditModal from "./EditModal";
 
-export default function UserCard({ user, isFavorite, onToggleFavorite, onDelete, onEdit }) {
+export default function UserCard({ user, onDelete, onEdit }) {
   const initials = user.name
     .split(" ")
     .map((n) => n[0])
@@ -9,13 +9,16 @@ export default function UserCard({ user, isFavorite, onToggleFavorite, onDelete,
     .slice(0, 2);
 
   const [show, setShow] = useState(false);
-
+  const[isFavorite,setIsFavorite]=useState(false);
   const handleSave = (updatedUser) => {
     onEdit(updatedUser); // update user in parent
     setShow(false);      // close modal after saving ✅
   };
 
   const handleClose = () => setShow(false);
+   const onToggleFavorite = () => {
+    setIsFavorite(!isFavorite);
+  };
 
   return (
     <>
@@ -34,11 +37,11 @@ export default function UserCard({ user, isFavorite, onToggleFavorite, onDelete,
         </div>
         <div className="actions">
           <button
-            className={`icon ${isFavorite ? "favorite" : ""}`}
-            onClick={onToggleFavorite}
-          >
-            ❤️
-          </button>
+      className={`icon ${isFavorite ? "favorite" : ""}`}
+      onClick={onToggleFavorite}
+    >
+      {isFavorite ? "❤️" : "🤍"}
+    </button>
           <button className="icon" onClick={() => setShow(true)}>✏️</button>
           <button className="icon" onClick={onDelete}>🗑️</button>
         </div>

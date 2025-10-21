@@ -1,0 +1,28 @@
+.user-card {
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.icon {
+  font-size: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.favorite {
+  color: red;
+}
+
+.edit-btn {
+  padding: 5px 10px;
+  cursor: pointer;
+}

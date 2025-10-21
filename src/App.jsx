@@ -6,7 +6,7 @@ import "./App.css";
 const App = () => {
   const [users, setUsers] = useState([]);
   const [selectedUser, setSelectedUser] = useState(null);
-
+  const[isFavorite,setIsFavorite]=useState(false);
   useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/users")
       .then((res) => res.json())
@@ -17,7 +17,7 @@ const App = () => {
     setUsers((prev) =>
       prev.map((u) => (u.id === updatedUser.id ? updatedUser : u))
     );
-    setSelectedUser(null);
+    //  setSelectedUser(null);
   };
   
   return (

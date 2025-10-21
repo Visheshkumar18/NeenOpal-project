@@ -13,13 +13,14 @@ export default function EditModal({ user, onSave, onClose }) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // ✅ Handle save
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onSave({ ...user, ...formData }); // send updated data to parent
+  // ✅ Handle save button click
+  const handleSave = () => {
+    const updatedUser = { ...user, ...formData };
+    onSave(updatedUser); // update user in parent
+    onClose(); // close modal
   };
 
-  // ✅ Optional: close modal when clicking outside
+  // ✅ Close modal when clicking outside overlay
   const handleOverlayClick = (e) => {
     if (e.target.classList.contains("modal-overlay")) {
       onClose();
@@ -30,7 +31,7 @@ export default function EditModal({ user, onSave, onClose }) {
     <div className="modal-overlay fade-in" onClick={handleOverlayClick}>
       <div className="modal slide-up">
         <h2>Edit User</h2>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={(e) => e.preventDefault()}>
           <label>Name:</label>
           <input
             type="text"
@@ -66,8 +67,12 @@ export default function EditModal({ user, onSave, onClose }) {
           />
 
           <div className="modal-actions">
-            <button type="submit">Save</button>
-            <button type="button" onClick={onClose}>Cancel</button>
+            <button type="button" onClick={handleSave}>
+              Save
+            </button>
+            <button type="button" onClick={onClose}>
+              Cancel
+            </button>
           </div>
         </form>
       </div>
